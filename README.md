@@ -31,6 +31,7 @@
 # Resources
 - [text](link)
 - [text](link)
+- [book](link)
 
 
 
