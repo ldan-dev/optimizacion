@@ -1,15 +1,9 @@
 # Fdb version 4
-["bibtex build/BN_01_149190_AVIÑANERI_LEONARDOD"] 0 "build/BN_01_149190_AVIÑANERI_LEONARDOD.aux" "build/BN_01_149190_AVIÑANERI_LEONARDOD.bbl" "build/BN_01_149190_AVIÑANERI_LEONARDOD" 1769096290.37702 0
-  "build/BN_01_149190_AVIÑANERI_LEONARDOD.aux" 0 -1 0 "pdflatex"
-  "sn-bibliography.bib" 0 -1 0 ""
-  "sn-mathphys-num.bst" 0 -1 0 ""
-  (generated)
-  "build/BN_01_149190_AVIÑANERI_LEONARDOD.bbl"
-  "build/BN_01_149190_AVIÑANERI_LEONARDOD.blg"
-  (rewritten before read)
-["pdflatex"] 1769096289.83879 "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/bonus/BN_01_149190_AVIÑANERI_LEONARDOD.tex" "build/BN_01_149190_AVIÑANERI_LEONARDOD.pdf" "BN_01_149190_AVIÑANERI_LEONARDOD" 1769096290.3771 0
-  "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/bonus/BN_01_149190_AVIÑANERI_LEONARDOD.tex" 1769096289.68716 16846 4c7cc09ba1100e075e9ef50872e7d3b3 ""
+["pdflatex"] 1769096819.37461 "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/bonus/BN_01_149190_AVIÑANERI_LEONARDOD.tex" "build/BN_01_149190_AVIÑANERI_LEONARDOD.pdf" "BN_01_149190_AVIÑANERI_LEONARDOD" 1769096819.83652 0
+  "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/bonus/BN_01_149190_AVIÑANERI_LEONARDOD.tex" 1769096819.21742 16937 a9bf76b7de09caba4b4f37fb85cbd7f3 ""
+  "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm" 1246382020 1120 1e8878807317373affa7f7bba4cf2f6a ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy7.tfm" 1246382020 1120 7f9f170e8aa57527ad6c49feafd45d54 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -48,11 +42,9 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy7.tfm" 1136768653 1120 2b3f9b25605010c69bc328bea6ac000f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
-  "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti10.tfm" 1136768653 1480 aa8e34af0eb6a2941b776984cf1dfdc4 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/rsfs/rsfs10.tfm" 1229303445 688 37338d6ab346c2f1466b29e195316aa4 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/rsfs/rsfs5.tfm" 1229303445 684 3a51bd4fd9600428d5264cf25f04bb9a ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/rsfs/rsfs7.tfm" 1229303445 692 1b6510779f0f05e9cbf03e0f6c8361e6 ""
-  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1248133631 34811 78b52f49e893bcba91bd7581cdc144c0 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb" 1248133631 32080 340ef9bf63678554ee606688e7b5339d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb" 1248133631 32166 b0c356b15f19587482a9217ce1d8fa67 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
@@ -66,7 +58,7 @@
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
-  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb" 1248133631 37944 359e864bd06cde3b1cf57bb20757fb06 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb" 1215737283 138258 6525c253f16cededa14c7fd0da7f67b2 ""
   "/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1764115200 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/usr/share/texlive/texmf-dist/tex/generic/atbegshi/atbegshi.sty" 1575674566 24708 5584a51a7101caf7e6bbf1fc27d8f7b1 ""
   "/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty" 1576625341 40635 c40361e206be584d448876bba8a64a3b ""
@@ -256,10 +248,9 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1764115200 40900 887e0dc8cac988a9e9c574af364cf837 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1765133771.5212 4547809 72a019b3ea2e5a9ca986a536dc67eb1c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1765887885 7759946 241dad39943b12b0e7e2c9e60bf3c7f2 ""
-  "BN_01_149190_AVIÑANERI_LEONARDOD.tex" 1769096289.68716 16846 4c7cc09ba1100e075e9ef50872e7d3b3 ""
-  "build/BN_01_149190_AVIÑANERI_LEONARDOD.aux" 1769096290.25416 2336 39ac91150faf90301b1712d889a7d7df "pdflatex"
-  "build/BN_01_149190_AVIÑANERI_LEONARDOD.bbl" 0 -1 0 "bibtex build/BN_01_149190_AVIÑANERI_LEONARDOD"
-  "build/BN_01_149190_AVIÑANERI_LEONARDOD.out" 1769096290.25516 967 8dba2f3532b1d528d2f2730f5c8cc1d6 "pdflatex"
+  "BN_01_149190_AVIÑANERI_LEONARDOD.tex" 1769096819.21742 16937 a9bf76b7de09caba4b4f37fb85cbd7f3 ""
+  "build/BN_01_149190_AVIÑANERI_LEONARDOD.aux" 1769096819.79063 2418 a4e08e49dad4b0edc8815785d0818f76 "pdflatex"
+  "build/BN_01_149190_AVIÑANERI_LEONARDOD.out" 1769096819.79113 1064 f73f4c865e2535cb8cc39ce6294b767b "pdflatex"
   "sn-jnl.cls" 1769092694.60939 55857 7d4515312123fd1744517a7415d792ff ""
   (generated)
   "build/BN_01_149190_AVIÑANERI_LEONARDOD.aux"
