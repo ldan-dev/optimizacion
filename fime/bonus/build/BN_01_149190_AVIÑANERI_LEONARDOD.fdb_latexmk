@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1769096819.37461 "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/bonus/BN_01_149190_AVIÑANERI_LEONARDOD.tex" "build/BN_01_149190_AVIÑANERI_LEONARDOD.pdf" "BN_01_149190_AVIÑANERI_LEONARDOD" 1769096819.83652 0
-  "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/bonus/BN_01_149190_AVIÑANERI_LEONARDOD.tex" 1769096819.21742 16937 a9bf76b7de09caba4b4f37fb85cbd7f3 ""
+["pdflatex"] 1769106523.50016 "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/bonus/BN_01_149190_AVIÑANERI_LEONARDOD.tex" "build/BN_01_149190_AVIÑANERI_LEONARDOD.pdf" "BN_01_149190_AVIÑANERI_LEONARDOD" 1769106524.6104 0
+  "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/bonus/BN_01_149190_AVIÑANERI_LEONARDOD.tex" 1769106523.26672 17326 f310f194aee5d4be7e3edb1d00149715 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -248,9 +248,9 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1764115200 40900 887e0dc8cac988a9e9c574af364cf837 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1765133771.5212 4547809 72a019b3ea2e5a9ca986a536dc67eb1c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1765887885 7759946 241dad39943b12b0e7e2c9e60bf3c7f2 ""
-  "BN_01_149190_AVIÑANERI_LEONARDOD.tex" 1769096819.21742 16937 a9bf76b7de09caba4b4f37fb85cbd7f3 ""
-  "build/BN_01_149190_AVIÑANERI_LEONARDOD.aux" 1769096819.79063 2418 a4e08e49dad4b0edc8815785d0818f76 "pdflatex"
-  "build/BN_01_149190_AVIÑANERI_LEONARDOD.out" 1769096819.79113 1064 f73f4c865e2535cb8cc39ce6294b767b "pdflatex"
+  "BN_01_149190_AVIÑANERI_LEONARDOD.tex" 1769106523.26672 17326 f310f194aee5d4be7e3edb1d00149715 ""
+  "build/BN_01_149190_AVIÑANERI_LEONARDOD.aux" 1769106524.49702 2396 2885dd04830e564319c5e63e5c612775 "pdflatex"
+  "build/BN_01_149190_AVIÑANERI_LEONARDOD.out" 1769106524.49702 1003 53fc57feb329685ce35f824a26ae81a6 "pdflatex"
   "sn-jnl.cls" 1769092694.60939 55857 7d4515312123fd1744517a7415d792ff ""
   (generated)
   "build/BN_01_149190_AVIÑANERI_LEONARDOD.aux"

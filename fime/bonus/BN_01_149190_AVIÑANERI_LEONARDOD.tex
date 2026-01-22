@@ -69,6 +69,7 @@
 \usepackage{listings}%
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
+\usepackage{hyperref}
 %%%%
 
 %%%%%=============================================================================%%%%
@@ -124,7 +125,7 @@
 % \author[1,2]{\fnm{Third} \sur{Author}}\email{iiiauthor@gmail.com}
 % \equalcont{These authors contributed equally to this work.}
 
-\affil*[1]{\orgdiv{Licenciatura en Ingenería de Datos e Inteligencia Artificial}, \orgname{Universidad De Guanajuato División de Ingenerías}, \orgaddress{\street{Comunidad de Palo Blanco}, \city{Salamanca}, \postcode{36787}, \state{Guanajuato}, \country{México}}}
+\affil*[1]{\orgdiv{Licenciatura en Ingeniería de Datos e Inteligencia Artificial}, \orgname{Universidad De Guanajuato División de Ingeniería}, \orgaddress{\street{Comunidad de Palo Blanco}, \city{Salamanca}, \postcode{36787}, \state{Guanajuato}, \country{México}}}
 
 
 % \affil[2]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{10587}, \state{State}, \country{Country}}}
@@ -178,7 +179,7 @@ En este documento se resuelve el último ejercicio de diagnostico de la UDA de O
 
 \section{Ejercicio }\label{sec2}
 
-¿Cuál es el valir de $p$ que hace máxima la función que está dentro de la integral \ref{eq_Bonus}?
+¿Cuál es el valor de $p$ que hace máxima la función que está dentro de la integral \ref{eq_Bonus}?
 
 \begin{equation}
     \label{eq_Bonus}
@@ -193,9 +194,11 @@ Para encontrar el valor de $p$  que maximiza la operación se seguirá el siguie
 
 \begin{enumerate}
     \item Derivar la función
-    \item Igualar a cero el resultado anterior
+    \item Igualar a cero el resultado anterior (dónde se encuentra la pendiente nula, es decir, máximos o mínimos)
     \item Despejar $p$
 \end{enumerate}
+
+Nota: Se asume que con $Log$ se refiere al logaritmo natural $ln$, como suele pasar en programación. Por lo tanto, se usará $Log$ en las operaciones.   
 
 \subsection{Derivar la función}
 
@@ -222,8 +225,8 @@ Lo que da:
 
 \begin{align}
     \begin{split}
-    g(p) &= -p \cdot  1/p  + Log(p) \cdot - 1 \\
-    g(p) &= - 1 -  Log(p)
+    g'(p) &= -p \cdot  1/p  + \log(p) \cdot (- 1) \\
+    g'(p) &= - 1 -  \log(p)
     \end{split}
     \label{fun_der}
 \end{align}
@@ -260,7 +263,7 @@ Por lo tanto:
 
 \newpage
 \section{Visualización}
-A contunación se muestra la gráfica de la función \ref{func_max} para corroborar el valor encontrado de $p$ 
+A continuación se muestra la gráfica de la función \ref{func_max} para corroborar el valor encontrado de $p$ 
 
     \begin{figure}[h]
     \centering
@@ -268,7 +271,7 @@ A contunación se muestra la gráfica de la función \ref{func_max} para corrobo
         \begin{axis}[
             axis lines = left,
             xlabel = $p$,
-            ylabel = {$g(p) = -p \ln(p)$},
+            ylabel = {$g(p) = -p \log(p)$},
             domain=0:1,
             samples=100,
             ymin=0, ymax=0.45,
@@ -283,7 +286,7 @@ A contunación se muestra la gráfica de la función \ref{func_max} para corrobo
             thick,
         ]
         {-x*ln(x)};
-    \addlegendentry{$-p \ln(p)$}
+    \addlegendentry{$-p \log(p)$}
 
     % Marcar el punto máximo
     \addplot[mark=*, color=red] coordinates {(0.3678, 0.3678)};
@@ -362,29 +365,21 @@ A contunación se muestra la gráfica de la función \ref{func_max} para corrobo
 
 
 
-\section{Conclusión y Contexto}\label{sec:concl}
-Se determinó y se validó gráficamente que el valor que maximiza la función es $p = 1/e$. aña
+\section{Conclusión}\label{sec:concl}
+Se determinó y se validó gráficamente que el valor que maximiza la función es $p = 1/e$. Primero se derivó la función (recordando que la derivada nos da la pendiente en un punto), luego se igualó a cero para encontrar los puntos críticos (donde la pendiente es cero, es decir, máximos o mínimos) y finalmente se despejó $p$ para encontrar su valor. 
 
-% \textbf{Importancia en Ingeniería de Datos:} Esta función $g(p) = -p \ln(p)$ es el componente fundamental de la \textbf{Entropía de Shannon}. En Teoría de la Información y Aprendizaje Automático (ej. Árboles de Decisión), este máximo representa el punto de mayor incertidumbre o "sorpresa" en una distribución de probabilidad binaria. Entender su comportamiento es crucial para métricas como la \textit{Ganancia de Información}.
-
-%%===========================================================================================%%
-%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   
-%% system, please include the references within the manuscript file itself. You may do this  %%
-%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
-%% file, and delete the associated \verb+\bibliography+ commands.                            %%
-%%===========================================================================================%%
-
-% \bibliography{sn-bibliography}% common bib file
-%% if required, the content of .bbl file can be included here once bbl is generated
-%%\input sn-article.bbl
+La fórmula \ref{eq_Bonus} está relacionada con el calculo de la entropía de Shannon, la cual cuantifica la incertidumbre o la cantidad promedio de información (en bits) que contiene una fuente de datos, basándose en la probabilidad de sus resultados. Es usada en compresión de datos para eliminar redundancia, Árboles de decisión para elegir las mejores divisiones de datos, telecomunicaciones, criptografía y procesamiento de señales, entre otros. Por lo tanto, entender cómo maximizar esta función es crucial para optimizar sistemas en estas áreas.
 
 \section{Referencias}
 
 \begin{itemize}
-    \item a
-    \item a
-    \item a
-    \item a
+    \item Hallar Máximos y Mínimos Usando Derivadas. (2024). Disfrutalasmatematicas.com. \url{https://www.disfrutalasmatematicas.com/calculo/maximos-minimos.html}
+    
+    % \item Wikipedia Contributors. (2019, April 2). Entropy (information theory). Wikipedia; Wikimedia Foundation. \url{https://en.wikipedia.org/wiki/Entropy_(information_theory)}
+
+
+    \item enriquantum. (2023, marzo 3). El gran aporte que realizó Claude Shannon en 1948 a la teoría clásica de la información [Video]. YouTube. \url{https://youtu.be/EwflOWGs3ww}
+
 \end{itemize}
 
 \end{document}
