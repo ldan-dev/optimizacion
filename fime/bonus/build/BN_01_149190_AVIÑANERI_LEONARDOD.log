@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.12.16)  22 JAN 2026 08:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.12.16)  22 JAN 2026 09:23
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -602,203 +602,34 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-
-LaTeX Warning: Reference `subsubsec2' on page 2 undefined on input line 223.
-
-LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 234.
-
-LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <4.015> not available
-(Font)              size <5> substituted on input line 234.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 301.
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [2
-pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.315 \end{sidewaystable}
-                         ]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [3
-pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.365 \end{verbatim}
-                    ]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [4
-pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.365 \end{verbatim}
-                    ]
-LaTeX Font Info:    Trying to load font information for OMS+cmss on input line 391.
-LaTeX Font Info:    No file OMScmss.fd. on input line 391.
-
-
-LaTeX Font Warning: Font shape `OMS/cmss/m/n' undefined
-(Font)              using `OMS/cmsy/m/n' instead
-(Font)              for symbol `textbraceleft' on input line 391.
-
-Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 398.
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
-File: lstlang1.sty 2023/02/27 1.9 listings language file
-)
-LaTeX Font Info:    Trying to load font information for OMS+cmr on input line 433.
- (/usr/share/texlive/texmf-dist/tex/latex/base/omscmr.fd
-File: omscmr.fd 2022/07/10 v2.5l Standard LaTeX font definitions
-)
-LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <9> not available
-(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 433.
-
-Overfull \hbox (7.55843pt too wide) in paragraph at lines 427--439
-[]$[]$ 
- []
-
-
-LaTeX Warning: Reference `fig1' on page 5 undefined on input line 447.
-
-
-LaTeX Warning: Reference `fig1' on page 5 undefined on input line 450.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [5]
-
-Package natbib Warning: Citation `bib1' on page 6 undefined on input line 458.
-
-
-Package natbib Warning: Citation `bib2' on page 6 undefined on input line 458.
-
-
-Package natbib Warning: Citation `bib3' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib4' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib5' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib6' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib7' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib8' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib9' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib10' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib11' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib12' on page 6 undefined on input line 460.
-
-
-Package natbib Warning: Citation `bib13' on page 6 undefined on input line 460.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [6]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [7]
-
-LaTeX Warning: Reference `fig1' on page 8 undefined on input line 539.
-
-
-Underfull \hbox (badness 1859) in paragraph at lines 555--556
-\OT1/cmr/m/n/10 of a clin-i-cal trial then addi-tional infor-ma-tion will be required. Please visit
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 555--556
-\OT1/cmr/m/n/10 ([][]$https : / / www . nature . com / nature-[]research / editorial-[]policies$[][]) for Nature Port-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 555--556
-\OT1/cmr/m/n/10 fo-lio jour-nals, ([][]$https : / / www . springer . com / gp / authors-[]editors / journal-[]author /
- []
-
-
-Underfull \hbox (badness 4634) in paragraph at lines 555--556
-\OT1/cmr/m/n/10 journal-[]author-[]helpdesk / publishing-[]ethics / 14214$[][]) for Springer Nature jour-nals,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 555--556
-\OT1/cmr/m/n/10 or ([][]$https : / / www . biomedcentral . com / getpublished / editorial-[]policies # ethics + and +
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [8]
-
-Package hyperref Warning: Difference (4) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 571.
-
-
-Package hyperref Warning: Difference (3) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 579.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [9{/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+ [2]
 No file BN_01_149190_AVIÑANERI_LEONARDOD.bbl.
 
-Package natbib Warning: There were undefined citations.
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [10] (build/BN_01_149190_AVIÑANERI_LEONARDOD.aux)
+ [3] (build/BN_01_149190_AVIÑANERI_LEONARDOD.aux)
 
 LaTeX Font Warning: Size substitutions with differences
-(Font)              up to 0.985pt have occurred.
-
-
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
-
-LaTeX Warning: There were undefined references.
+(Font)              up to 0.47939pt have occurred.
 
 Package rerunfilecheck Info: File `BN_01_149190_AVIÑANERI_LEONARDOD.out' has not changed.
-(rerunfilecheck)             Checksum: 65E1FCC73913F59CD454821D06CA5728;2059.
+(rerunfilecheck)             Checksum: A62936972DED6B84200A671B86F4F02F;913.
  ) 
 Here is how much of TeX's memory you used:
- 14718 strings out of 476034
- 226633 string characters out of 5792863
- 1880388 words of memory out of 6000000
- 34849 multiletter control sequences out of 15000+600000
- 539269 words of font info for 138 fonts, out of 8000000 for 9000
+ 14189 strings out of 476034
+ 221380 string characters out of 5792863
+ 1862388 words of memory out of 6000000
+ 34387 multiletter control sequences out of 15000+600000
+ 529583 words of font info for 100 fonts, out of 8000000 for 9000
  1147 hyphenation exceptions out of 8191
- 90i,17n,90p,819b,1624s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/rsfs/rsfs10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on build/BN_01_149190_AVIÑANERI_LEONARDOD.pdf (10 pages, 356990 bytes).
+ 90i,14n,90p,603b,559s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
+Output written on build/BN_01_149190_AVIÑANERI_LEONARDOD.pdf (3 pages, 136154 bytes).
 PDF statistics:
- 334 PDF objects out of 1000 (max. 8388607)
- 259 compressed objects within 3 object streams
- 66 named destinations out of 1000 (max. 500000)
- 121 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 135 PDF objects out of 1000 (max. 8388607)
+ 104 compressed objects within 2 object streams
+ 21 named destinations out of 1000 (max. 500000)
+ 57 words of extra memory for PDF output out of 10000 (max. 10000000)
 
