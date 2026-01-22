@@ -67,6 +67,8 @@
 \usepackage{algorithmicx}%
 \usepackage{algpseudocode}%
 \usepackage{listings}%
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 %%%%
 
 %%%%%=============================================================================%%%%
@@ -166,7 +168,7 @@ Docente: Dr. Salvador Botello Aceves
 
 \section{Introduction}\label{sec1}
 
-En este documento se resuelve el último ejercicio de diagnostico de la UDA de Optimización. Dicho ejercicio se trata sobre encontrar el valor que maximiza una función dada. Se planteará el problema, se propone una serie de 3 pasos para encontrar la Solución y al terminar se da una breve reflexión de la importancia de este tipo de ejercicios.
+En este documento se resuelve el último ejercicio de diagnostico de la UDA de Optimización. Dicho ejercicio se trata sobre encontrar el valor que maximiza una función dada. Se planteará el problema, se propone una serie de 3 pasos para encontrar la Solución y su representación gráfica. Al terminar se da una breve conclusión de la importancia de este tipo de ejercicios.
 
 % \input{sections/hello}
 
@@ -183,6 +185,8 @@ En este documento se resuelve el último ejercicio de diagnostico de la UDA de O
     f(x) = \int_{0}^{1} - p Log(p) dp
 \end{equation}
 
+
+\newpage
 \section{Solución}
 
 Para encontrar el valor de $p$  que maximiza la operación se seguirá el siguiente procedimiento:
@@ -250,11 +254,45 @@ Por lo tanto:
 
 \begin{equation}
     \label{p_max}
-    p = \frac{1}{e} \approx 0.3678794412
+    \boxed{p = \frac{1}{e} \approx 0.3678794412}
 \end{equation}
 
-% Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
 
+\newpage
+\section{Visualización}
+A contunación se muestra la gráfica de la función \ref{func_max} para corroborar el valor encontrado de $p$ 
+
+    \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines = left,
+            xlabel = $p$,
+            ylabel = {$g(p) = -p \ln(p)$},
+            domain=0:1,
+            samples=100,
+            ymin=0, ymax=0.45,
+            xmin=0, xmax=1.1,
+            grid = major,
+            width=10cm, height=6cm
+        ]
+        \addplot [
+            domain=0.001:1, 
+            samples=100, 
+            color=blue,
+            thick,
+        ]
+        {-x*ln(x)};
+    \addlegendentry{$-p \ln(p)$}
+
+    % Marcar el punto máximo
+    \addplot[mark=*, color=red] coordinates {(0.3678, 0.3678)};
+    \node[label={90:{Max $(1/e, 1/e)$}},circle,fill,inner sep=2pt] at (axis cs:0.3678,0.3678) {};
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Gráfica de la función con el máximo $p = 1/e$.}
+    \label{fig:grafica_max}
+\end{figure}
 
 
 % \section{This is an example for first level head---section head}\label{sec3}
@@ -322,44 +360,12 @@ Por lo tanto:
 %% \bigskip command. Please ignore this.       %%
 %%=============================================%%
 
-\bigskip
-\begin{flushleft}%
-Editorial Policies for:
 
-\bigskip\noindent
-Springer journals and proceedings: \url{https://www.springer.com/gp/editorial-policies}
 
-\bigskip\noindent
-Nature Portfolio journals: \url{https://www.nature.com/nature-research/editorial-policies}
+\section{Conclusión y Contexto}\label{sec:concl}
+Se determinó matemáticamente y se validó gráficamente que el valor que maximiza la función es $p = 1/e$. 
 
-\bigskip\noindent
-\textit{Scientific Reports}: \url{https://www.nature.com/srep/journal-policies/editorial-policies}
-
-\bigskip\noindent
-BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies}
-\end{flushleft}
-
-\begin{appendices}
-
-\section{Section title of first appendix}\label{secA1}
-
-An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
-
-%%=============================================%%
-%% For submissions to Nature Portfolio Journals %%
-%% please use the heading ``Extended Data''.   %%
-%%=============================================%%
-
-%%=============================================================%%
-%% Sample for another appendix section			       %%
-%%=============================================================%%
-
-%% \section{Example of another appendix section}\label{secA2}%
-%% Appendices may be used for helpful, supporting or essential material that would otherwise 
-%% clutter, break up or be distracting to the text. Appendices can consist of sections, figures, 
-%% tables and equations etc.
-
-\end{appendices}
+\textbf{Importancia en Ingeniería de Datos:} Esta función $g(p) = -p \ln(p)$ es el componente fundamental de la \textbf{Entropía de Shannon}. En Teoría de la Información y Aprendizaje Automático (ej. Árboles de Decisión), este máximo representa el punto de mayor incertidumbre o "sorpresa" en una distribución de probabilidad binaria. Entender su comportamiento es crucial para métricas como la \textit{Ganancia de Información}.
 
 %%===========================================================================================%%
 %% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
