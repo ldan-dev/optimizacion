@@ -38,8 +38,9 @@ class LineSearchMethod:
             #Solve linear eq. sys. (H * p = -G)
             try:
                 p = np.linalg.solve(H, -G)
-            except:
-                np.linalg.LinAlgError: print("Singular Hessian matrix. Unable to resolve")
+            except np.linalg.LinAlgError:
+                # np.linalg.LinAlgError: print("Singular Hessian matrix. Unable to resolve")
+                print("Singular Hessian matrix. Unable to resolve")
                 return x
             x_k = x + self.a*p
             f_k = self.func_eval(x_k)
