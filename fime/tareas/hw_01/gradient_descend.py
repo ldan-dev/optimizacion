@@ -42,8 +42,13 @@ class GradientDescent(object):
         self.k=0
         self.path = []
 
-    def solve(self, start_point: list):
-        """ Implementación del algoritmo """
+    def solve(self, start_point: list) -> tuple[any,int]:
+        """ 
+        Implementación del algoritmo
+        Returns a tuple (xk, k):
+        - xk: min value
+        - k: iterations
+        """
         self.path = [] 
         xk = np.array(start_point, dtype=float)
         self.path.append(xk.copy()) 
@@ -55,7 +60,7 @@ class GradientDescent(object):
                 print(f"Converged at iteration {k}")
                 break
             xk = xk_next
-        return xk
+        return xk, k
 
 
 
