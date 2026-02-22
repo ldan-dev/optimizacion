@@ -24,7 +24,7 @@ class GradientDescent(object):
     Docstring for GradientDescent
     """
 
-    def __init__(self, func:Function, step_size=1, alpha=0.01, max_it=10000, tolerance=1e-6): 
+    def __init__(self, func:Function, step_size=1, alpha=0.01, max_it=10000, tolerance=1e-6, verbose=False): 
         """
         Constructor que definirá los parámetros a usar, las iteraciones máximas, etc
 
@@ -32,6 +32,7 @@ class GradientDescent(object):
         - alpha: learning rate
         - max_it: maximum number of iterations
         - tolerance: avoid infinite loop
+        - verbose: print convergence info
         """          
 
         self.func = func
@@ -39,6 +40,7 @@ class GradientDescent(object):
         self.alpha = alpha 
         self.max_it = max_it
         self.tolerance = tolerance
+        self.verbose = verbose
         self.k=0
         self.path = []
 
@@ -56,8 +58,13 @@ class GradientDescent(object):
             grad = self.func.diff(xk) 
             xk_next = xk - (self.alpha * grad)
             self.path.append(xk_next.copy())
+            if not np.all(np.isfinite(xk_next)):
+                if self.verbose:
+                    print(f"Diverged at iteration {k}")
+                break
             if np.linalg.norm(grad) < self.tolerance:
-                print(f"Converged at iteration {k}")
+                if self.verbose:
+                    print(f"Converged at iteration {k}")
                 break
             xk = xk_next
         return xk, k

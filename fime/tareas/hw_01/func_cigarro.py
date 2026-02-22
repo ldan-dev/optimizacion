@@ -17,8 +17,7 @@ class Func_Cigarro(Function):
         self.path = []
 
     def eval(self, x: np.ndarray) -> float:
-        val_real = x[0]**2 + 1_000_000 * np.sum(x[1:]**2)
-        return np.log10(val_real + 1)
+        return x[0]**2 + 1_000_000 * np.sum(x[1:]**2)
 
     def diff(self, x: np.ndarray) -> np.ndarray:
 
