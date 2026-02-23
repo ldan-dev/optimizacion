@@ -141,6 +141,7 @@ def main():
     print("=== Función Esfera, dim=2 ===")
     t.solve(verbose=True)
     print(t)
+    t.export_table("esfera_dim2.csv")
     print()
 
     # Cigarro: mínimo en x* = [0, 0]
@@ -149,6 +150,7 @@ def main():
     print("=== Función Cigarro, dim=2 ===")
     t2.solve(verbose=True)
     print(t2)
+    t2.export_table("cigarro_dim2.csv")
 
 
 if __name__ == "__main__":
