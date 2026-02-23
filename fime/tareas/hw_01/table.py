@@ -101,6 +101,7 @@ class Table:
 
         return self.tab
 
+# dime, la funcion _mse() si calcula con la regla l2 ? no estoy seguro si asi se dice
     def _mse(self, xs: np.ndarray) -> float:
         """
         Mean Squared Error entre las soluciones encontradas y el mínimo real x*.
