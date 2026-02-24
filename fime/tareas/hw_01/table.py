@@ -77,7 +77,7 @@ class Table:
             grad_des = GradientDescent(self.function, alpha=a, max_it=self.max_it)
 
             for i in range(self.n):
-                s_point = np.random.uniform(-1, 1, size=self.dim)
+                s_point = np.random.uniform(0, 1, size=self.dim)
                 # s_point = np.random.random() * 2 -1
                 xi, ki = grad_des.solve(s_point) # type: ignore
 
