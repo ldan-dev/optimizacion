@@ -84,6 +84,32 @@ class GradientDescent():
     #         xk = xk_next
     #     return xk
 
+    # def solve(self, start_point: list):
+    #     """ Implementación del algoritmo """
+    #     self.path = [] 
+    #     xk = np.array(start_point, dtype=float)
+    #     self.path.append(xk.copy()) 
+
+    #     for k in range(self.max_it):
+    #         # 1. Calcular dirección de descenso usando la función seleccionada
+    #         pk = self.descent_dir(self.func, xk)
+            
+    #         # 2. Calcular tamaño de paso usando la condición seleccionada
+    #         #    (necesitas implementar una búsqueda de línea que use cond_step)
+    #         alpha = self.line_search(xk, pk)
+            
+    #         # 3. Actualizar punto
+    #         xk_next = xk + alpha * pk
+    #         self.path.append(xk_next.copy())
+        
+    #         # 4. Criterio de convergencia
+    #         grad = self.func.diff(xk)
+    #         if np.linalg.norm(grad) < self.tolerance:
+    #             # print(f"Converged at iteration {k}")
+    #             break
+    #         xk = xk_next
+    #     return xk, k
+    
     def solve(self, start_point: list):
         """ Implementación del algoritmo """
         self.path = [] 
@@ -91,26 +117,24 @@ class GradientDescent():
         self.path.append(xk.copy()) 
 
         for k in range(self.max_it):
-            # 1. Calcular dirección de descenso usando la función seleccionada
-            pk = self.descent_dir(self.func, xk)
-            
-            # 2. Calcular tamaño de paso usando la condición seleccionada
-            #    (necesitas implementar una búsqueda de línea que use cond_step)
-            alpha = self.line_search(xk, pk)
-            
-            # 3. Actualizar punto
-            xk_next = xk + alpha * pk
-            self.path.append(xk_next.copy())
-        
-            # 4. Criterio de convergencia
+            # 1. Criterio de convergencia al INICIO (con xk actual)
             grad = self.func.diff(xk)
             if np.linalg.norm(grad) < self.tolerance:
-                # print(f"Converged at iteration {k}")
                 break
-            xk = xk_next
+
+            # 2. Dirección de descenso
+            pk = self.descent_dir(self.func, xk)
+            
+            # 3. Tamaño de paso
+            alpha = self.line_search(xk, pk)
+            
+            # 4. Actualizar punto
+            xk = xk + alpha * pk
+            self.path.append(xk.copy())
+
         return xk, k
 
-    def line_search(self, xk, pk, rho=0.5):
+    def line_search(self, xk, pk, rho=0.5, max_iter = 50):
         """
         busqueda de linea usando backtracking con la condición seleccionada.
         Encuentra alpha que satisfaga self.cond_step
@@ -118,7 +142,7 @@ class GradientDescent():
         alpha = self.step_size  # empezar con alpha inicial
         
         # reducir alpha hasta que se cumpla la condición
-        max_iter = 50  # limitar iteraciones de backtracking
+        # max_iter = 50  # limitar iteraciones de backtracking
         for _ in range(max_iter):
             # Verificar overflow antes de evaluar la condición
             x_next = xk + alpha * pk

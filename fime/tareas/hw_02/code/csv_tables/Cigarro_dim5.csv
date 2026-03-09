@@ -1,0 +1,11 @@
+Step Condition,Direction,Accuracy (MSE),Performance (mean k)
+armijo,dg,1.4740509520156062,1000.0
+armijo,newton,8.732166367851728e-33,2.0
+wolfe_descent,dg,1.2421241799428415,1000.0
+wolfe_descent,newton,1.1832913578315178e-32,2.0
+wolfe_curvature,dg,1.3824953826996533,1000.0
+wolfe_curvature,newton,1.9824238894225948e-32,2.0
+wolfe_strong,dg,1.619792923159559,1000.0
+wolfe_strong,newton,1.1832913578315178e-32,2.0
+goldstein,dg,1.5537966369854854,1000.0
+goldstein,newton,4.9304007194015774e-33,2.0
