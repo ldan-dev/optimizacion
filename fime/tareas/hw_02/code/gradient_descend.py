@@ -134,7 +134,7 @@ class GradientDescent():
 
         return xk, k
 
-    def line_search(self, xk, pk, rho=0.5, max_iter = 50):
+    def line_search(self, xk, pk, rho=0.5, max_iter = 20):
         """
         busqueda de linea usando backtracking con la condición seleccionada.
         Encuentra alpha que satisfaga self.cond_step
