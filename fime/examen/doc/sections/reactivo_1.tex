@@ -4,11 +4,10 @@
 
 \subsection*{1. Criterios para aceptar un tamaño de paso}
 En clase se revisaron varios criterios para decidir la longitud de paso ($\alpha_k$), los cuales son: 
-Las definiciones y figuras de esta parte están tomadas del Cap.~3 de \cite{bib14}; aquí las explico con palabras más simples.
 
 \begin{enumerate}
-    \item \textbf{Condición de Armijo}. 
-    Esta condición pide que el paso produzca una disminución suficiente de la función objetivo. En palabras simples, si avanzamos en la dirección $p_k$, la función debe bajar al menos una cantidad proporcional al tamaño del paso y a la pendiente inicial \cite[Cap.~3]{bib14}:
+    \item \textbf{Condición de Armijo (Sufficient decrease condition)}. 
+    Esta condición pide que el paso produzca una disminución suficiente de la función objetivo. En palabras simples, si avanzamos en la dirección $p_k$, la función debe bajar al menos una cantidad proporcional al tamaño del paso y a la pendiente inicial :
 
     \begin{equation}
         \label{cond_armijo}
@@ -16,7 +15,7 @@ Las definiciones y figuras de esta parte están tomadas del Cap.~3 de \cite{bib1
         \qquad 0 < c_1 < 1
     \end{equation}
 
-    Nota: En la practica $c_1$ suele ser pequeño, usualmente $10^{-4}$
+    Nota: En la practica $c_1$ suele ser pequeño, usualmente $10^{-4}$ \cite[Cap.~3]{bib14}
     
     \textbf{Cómo afecta la búsqueda:} Su papel es evitar pasos que no produzcan una mejora real en la función objetivo. Dicho de manera simple, obliga a que cada iteración sí reduzca el valor de la función objetivo y no sea solo un movimiento que aumente el valor o una disminución poco significativa.
 
@@ -34,10 +33,15 @@ Las definiciones y figuras de esta parte están tomadas del Cap.~3 de \cite{bib1
     \begin{equation}
         \label{cond_curvatura}
         \nabla f(x_k + \alpha_k p_k)^T p_k \geq c_2 \, \nabla f(x_k)^T p_k,
-        \qquad c_1 < c_2 < 1.
     \end{equation}
-    Esta versión de la condición de curvatura se describe en la literatura estándar de métodos de descenso \cite[Cap.~3]{bib14}.
-    \textbf{Cómo afecta la búsqueda:} La idea es no aceptar pasos demasiado pequeños. En términos geométricos, el algoritmo sigue avanzando hasta encontrar una zona donde la pendiente en la dirección $p_k$ ya haya bajado de manera clara.
+    $$
+        \qquad c_1 < c_2 < 1.
+    $$
+    % Typical values of c2 are
+% 0.9 when the search direction pk is chosen by a Newton or quasi-Newton method, and 0.1
+% when pk is obtained from a nonlinear conjugate gradient method.
+    Normalmente, se toma $c_2 = 0.9$ cuando la dirección de descenso ($p_k$) se elige por los metodos de Newton o Quasi-Newton, y 0.1 cuando $p_k$ se obtiene mediante un método de gradiente conjugado no lineal.
+    \textbf{Cómo afecta la búsqueda:} La idea es no aceptar pasos demasiado pequeños. \cite[Cap.~3]{bib14} En términos geométricos, el algoritmo sigue avanzando hasta encontrar una zona donde la pendiente en la dirección $p_k$ ya haya bajado de manera clara  
 
     \begin{figure}[htbp]
         \centering
@@ -58,6 +62,9 @@ Las definiciones y figuras de esta parte están tomadas del Cap.~3 de \cite{bib1
         \label{cond_wolfe_2}
         \nabla f(x_k + \alpha_k p_k)^T p_k \geq c_2 \, \nabla f(x_k)^T p_k.
     \end{equation}
+    $$
+        \qquad c_1 < c_2 < 1.
+    $$
     Estas condiciones son especialmente útiles en métodos cuasi-Newton, como BFGS, porque ayudan a conservar propiedades buenas de la aproximación Hessiana y le dan más estabilidad al algoritmo \cite[Cap.~3]{bib14}.
     \textbf{Cómo afecta la búsqueda:} En conjunto, obligan a que el paso reduzca suficiente la función y, al mismo tiempo, no se quede demasiado corto, lo cual hace más estable la elección de $\alpha_k$.
 
@@ -74,8 +81,8 @@ Las definiciones y figuras de esta parte están tomadas del Cap.~3 de \cite{bib1
         \label{cond_wolfe_fuertes}
         \left|\nabla f(x_k + \alpha_k p_k)^T p_k\right| \leq c_2 \left|\nabla f(x_k)^T p_k\right|.
     \end{equation}
-    La versión fuerte aparece como un ajuste de Wolfe para tener un control más estricto sobre la derivada direccional \cite[Cap.~3]{bib14}.
-    \textbf{Cómo afecta la búsqueda:} Eso hace que el nuevo punto quede más cerca de un mínimo unidimensional sobre la recta de búsqueda, porque la derivada direccional final debe ser casi nula. Por eso suele preferirse cuando se quiere una elección de paso más precisa.
+    La versión fuerte aparece como un ajuste de Wolfe para tener un control más estricto sobre la derivada direccional.
+    \textbf{Cómo afecta la búsqueda:} Hace que el nuevo punto quede más cerca de un mínimo unidimensional sobre la recta de búsqueda, porque la derivada direccional final debe ser casi nula. Por eso suele preferirse cuando se quiere una elección de paso más precisa.
 
     \newpage
 
@@ -85,8 +92,11 @@ Las definiciones y figuras de esta parte están tomadas del Cap.~3 de \cite{bib1
         \label{cond_goldstein}
         f(x_k) + (1-c)\alpha_k \nabla f(x_k)^T p_k \leq f(x_k + \alpha_k p_k)
         \leq f(x_k) + c\alpha_k \nabla f(x_k)^T p_k,
-        \qquad 0 < c < \tfrac{1}{2}.
     \end{equation}
+
+    $$
+            \qquad 0 < c < \tfrac{1}{2}.
+    $$
     Esta forma de acotar el valor de la función aparece dentro de las condiciones de aceptación de paso estudiadas en \cite[Cap.~3]{bib14}.
     \textbf{Cómo afecta la búsqueda:} Su objetivo es controlar al mismo tiempo que el paso no sea demasiado grande ni demasiado pequeño. En ese sentido, Goldstein busca un balance entre avance suficiente y estabilidad de la búsqueda.
 
@@ -100,23 +110,23 @@ Las definiciones y figuras de esta parte están tomadas del Cap.~3 de \cite{bib1
 
 \subsection*{2. Propuesta y justificación del método de tamaño de paso}
 
-\textbf{Método propuesto distinto al backtracking:} \textbf{Búsqueda de línea con interpolación que satisface las condiciones fuertes de Wolfe}. El criterio que se usa aquí es el de \emph{Wolfe fuerte}, que pertenece al Cap.~3 de \cite{bib14}. La idea no es bajar el paso con un factor fijo como en el backtracking, sino ir proponiendo valores de $\alpha_k$ más inteligentes a partir de la forma que toma la función sobre la dirección de búsqueda.
+\textbf{Método propuesto distinto al backtracking:} propongo una \textit{búsqueda lineal con interpolación que satisface las condiciones fuertes de Wolfe}. El criterio usado es el de \emph{Wolfe fuerte}. La idea es no reducir $\alpha_k$ con un factor fijo, sino ir probando pasos mejor guiados por la forma de la función sobre la dirección de búsqueda.
 
-\textbf{Algoritmo:} En cada iteración se toma un valor inicial, normalmente $\alpha_0 = 1$ o el paso aceptado en la iteración anterior. Con ese valor se evalúa la función restringida a la recta
+\textit{Algoritmo:} en cada iteración se toma un valor inicial, normalmente $\alpha_0 = 1$ o el paso aceptado antes. Con ese valor se evalúa
 \begin{equation}
     \phi(\alpha) = f(x_k + \alpha d_k),
 \end{equation}
-y también su derivada $\phi'(\alpha)$. Si el valor propuesto no satisface las condiciones fuertes de Wolfe, entonces se construye un modelo de interpolación cuadrático o cúbico usando la información ya disponible. Con ese modelo se estima un nuevo $\alpha$ que minimiza localmente el interpolante y se ajusta el intervalo de búsqueda, igual que en estrategias clásicas como Moré--Thuente. El proceso se repite hasta que el paso cumple las condiciones fuertes de Wolfe \cite[Cap.~3]{bib14}.
+y también su derivada $\phi'(\alpha)$. Si el paso no cumple las condiciones fuertes de Wolfe, se construye una interpolación cuadrática o cúbica con la información disponible. Luego se propone un nuevo $\alpha$ que minimiza localmente ese interpolante y se ajusta el intervalo de búsqueda. El proceso se repite hasta aceptar un paso que cumpla las condiciones fuertes de Wolfe 
 
 \textbf{Justificación de su implementación:}
 \begin{enumerate}
-    \item \textbf{Usa uno de los criterios pedidos.} Aquí se usa \textbf{Wolfe fuerte}, que es uno de los cinco criterios revisados en el libro y en clase.
+    \item \textit{Usa uno de los criterios pedidos.} Aquí se usa \textit{Wolfe fuerte}, que es uno de los cinco criterios revisados en clase
 
-    \item \textbf{Aprovecha mejor la información disponible.} El backtracking solo reduce $\alpha$ de manera mecánica, mientras que la interpolación cuadrática o cúbica usa los valores de $\phi$ y $\phi'$ para proponer un paso más cercano a una buena zona de descenso.
+    \item \textit{Aprovecha mejor la información disponible.} El backtracking solo reduce $\alpha$ de manera mecánica, mientras que la interpolación cuadrática o cúbica usa los valores de $\phi$ y $\phi'$ para proponer un paso más cercano a una buena zona de descenso
 
-    \item \textbf{Evita pasos demasiado pequeños o demasiado grandes.} Como las condiciones fuertes de Wolfe controlan tanto el decrecimiento suficiente como la pendiente final, el método no se queda estancado con pasos muy cortos ni acepta pasos que todavía no sean razonables para continuar.
+    \item \textit{Evita pasos muy pequeños o muy grandes.} Como las condiciones fuertes de Wolfe controlan tanto el decrecimiento suficiente como la pendiente final, el método no se queda atascado con pasos muy cortos ni acepta pasos que todavía no sean razonables para continuar
 
-    \item \textbf{Es un enfoque estándar y robusto.} Este tipo de búsqueda lineal se usa en métodos modernos de gradiente conjugado y cuasi-Newton, porque suele dar buena estabilidad y pocas evaluaciones de función y gradiente \cite[Cap.~3]{bib14}.
+    \item \textit{Es un enfoque estándar y robusto.} Esta búsqueda lineal se usa en métodos de gradiente conjugado y cuasi-Newton porque suele dar buena estabilidad y pocas evaluaciones de función y gradiente
 \end{enumerate}
 
-En resumen, esta propuesta cumple con la consigna porque usa un criterio de aceptación del capítulo 3, no depende del backtracking puro y se justifica por eficiencia, estabilidad y mejor uso de la información del problema \cite[Cap.~3]{bib14}.
+% En resumen, la propuesta cumple con la consigna porque usa un criterio de aceptación del Cap.~3, no depende del backtracking puro y se justifica por eficiencia, estabilidad y mejor uso de la información del problema \cite[Cap.~3]{bib14}.
