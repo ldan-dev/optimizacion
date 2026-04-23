@@ -1,0 +1,3 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {0.1}Introducción}{2}{section.0.1}%
+\contentsline {section}{\numberline {0.2}Otra Sección}{3}{section.0.2}%
