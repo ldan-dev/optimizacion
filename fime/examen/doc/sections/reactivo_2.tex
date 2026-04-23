@@ -1,0 +1,130 @@
+\section{Reactivo 2}
+
+\subsection*{Direcci\'on de m\'aximo descenso}
+
+Sea $f:\mathbb{R}^n \to \mathbb{R}$ una funci\'on escalar continuamente diferenciable y sea $x_k$ un punto actual de la iteraci\'on. El objetivo es justificar, paso a paso, cu\'al es la direcci\'on que produce el mayor descenso local de la funci\'on cuando se avanza desde $x_k$.
+
+Para ello, analizamos primero el modelo de Taylor de primer orden y despu\'es el modelo de segundo orden.
+
+\subsection*{1. Aproximaci\'on de primer orden}
+
+Tomemos una direcci\'on $d \in \mathbb{R}^n$ con norma unitaria, es decir,
+\[
+\|d\| = 1.
+\]
+Si avanzamos una cantidad $\alpha > 0$ sobre esa direcci\'on, el desarrollo de Taylor de primer orden alrededor de $x_k$ es
+\[
+f(x_k + \alpha d)
+= f(x_k) + \alpha \, \nabla f(x_k)^T d + O(\alpha^2).
+\]
+Si $\alpha$ es peque\~no, el t\'ermino que domina la variaci\'on de la funci\'on es el lineal, por lo que para encontrar la direcci\'on de m\'aximo descenso debemos minimizar
+\[
+\nabla f(x_k)^T d
+\]
+sujeto a $\|d\|=1$.
+
+Denotemos
+\[
+g_k = \nabla f(x_k).
+\]
+Entonces, por la definici\'on del producto punto,
+\[
+g_k^T d = \|g_k\|\,\|d\|\cos(\theta),
+\]
+donde $\theta$ es el \'angulo entre $g_k$ y $d$. Como $\|d\|=1$, se obtiene
+\[
+g_k^T d = \|g_k\|\cos(\theta).
+\]
+
+Ahora bien, el valor m\'as peque\~no posible de $\cos(\theta)$ es $-1$, y esto ocurre cuando
+\[
+\theta = \pi.
+\]
+Por lo tanto, el m\'inimo de $g_k^T d$ se alcanza cuando $d$ apunta exactamente en sentido opuesto al gradiente:
+\[
+d^* = -\frac{g_k}{\|g_k\|} = -\frac{\nabla f(x_k)}{\|\nabla f(x_k)\|}.
+\]
+
+Sustituyendo esta direcci\'on en la aproximaci\'on de Taylor,
+\[
+f(x_k + \alpha d^*)
+\approx f(x_k) - \alpha \, \|\nabla f(x_k)\|.
+\]
+Esta expresi\'on muestra que, para un paso peque\~no fijo, la mayor disminuci\'on local se obtiene movi\'endose en la direcci\'on contraria al gradiente.
+
+\subsection*{2. Interpretaci\'on geom\'etrica del resultado de primer orden}
+
+El vector gradiente $\nabla f(x_k)$ es ortogonal a las curvas o superficies de nivel de la funci\'on. Adem\'as, apunta hacia la direcci\'on de crecimiento m\'as r\'apido. En consecuencia, si queremos descender lo m\'as r\'apido posible, debemos movernos en la direcci\'on opuesta:
+\[
+d^* = -\nabla f(x_k).
+\]
+Si adem\'as exigimos que la direcci\'on tenga norma unitaria, se obtiene la versi\'on normalizada
+\[
+d^* = -\frac{\nabla f(x_k)}{\|\nabla f(x_k)\|}.
+\]
+Este es el criterio de m\'aximo descenso o \emph{steepest descent}.
+
+\subsection*{3. Aproximaci\'on de segundo orden}
+
+Ahora consideremos el modelo cuadr\'atico de Taylor alrededor de $x_k$. Si denotamos
+\[
+g_k = \nabla f(x_k),
+\qquad
+H_k = \nabla^2 f(x_k),
+\]
+entonces para un vector de desplazamiento $p$ se tiene
+\[
+f(x_k + p)
+\approx f(x_k) + g_k^T p + \frac{1}{2} p^T H_k p.
+\]
+Definimos el modelo cuadr\'atico
+\[
+m_k(p) = f(x_k) + g_k^T p + \frac{1}{2} p^T H_k p.
+\]
+Como $f(x_k)$ es constante respecto de $p$, minimizar $m_k(p)$ equivale a minimizar
+\[
+\varphi(p) = g_k^T p + \frac{1}{2} p^T H_k p.
+\]
+
+\subsection*{4. C\'alculo de la direcci\'on de segundo orden}
+
+Para encontrar el minimizador de $\varphi(p)$, derivamos respecto a $p$:
+\[
+\nabla \varphi(p) = g_k + H_k p.
+\]
+El punto estacionario se obtiene imponiendo
+\[
+g_k + H_k p = 0.
+\]
+Despejando $p$, se obtiene
+\[
+p^* = -H_k^{-1} g_k.
+\]
+Por tanto, la direcci\'on de descenso asociada al modelo cuadr\'atico es
+\[
+p^* = -\left(\nabla^2 f(x_k)\right)^{-1}\nabla f(x_k).
+\]
+
+Este vector se conoce como la direcci\'on de Newton. Si la Hessiana $H_k$ es definida positiva, entonces el modelo cuadr\'atico es convexo en $p$ y el punto $p^*$ es el minimizador global del modelo local.
+
+\subsection*{5. Interpretaci\'on del resultado de segundo orden}
+
+La diferencia entre el modelo de primer y segundo orden es que el primero s\'olo considera la pendiente local, mientras que el segundo tambi\'en incorpora la curvatura de la funci\'on mediante la Hessiana. Por eso, el descenso de Newton no s\'olo toma en cuenta hacia d\'onde baja la funci\'on, sino tambi\'en c\'omo cambia esa pendiente en el entorno del punto actual.
+
+En particular:
+\begin{itemize}
+	\item si la curvatura es peque\~na o casi constante, la direcci\'on de Newton se aproxima a la direcci\'on de gradiente negativo;
+	\item si la curvatura es significativa, el m\'etodo corrige la direcci\'on para adaptarse mejor a la geometr\'ia local de la funci\'on.
+\end{itemize}
+
+\subsection*{6. Conclusi\'on}
+
+Con el modelo de primer orden, la direcci\'on que produce el mayor descenso local, bajo la restricci\'on $\|d\|=1$, es
+\[
+d^* = -\frac{\nabla f(x_k)}{\|\nabla f(x_k)\|}.
+\]
+Con el modelo de segundo orden, la direcci\'on obtenida al minimizar la aproximaci\'on cuadr\'atica es
+\[
+p^* = -\left(\nabla^2 f(x_k)\right)^{-1}\nabla f(x_k).
+\]
+En consecuencia, el gradiente negativo describe el m\'aximo descenso en una aproximaci\'on lineal, mientras que la direcci\'on de Newton generaliza esta idea incorporando informaci\'on de curvatura para obtener un paso m\'as preciso.

@@ -1,0 +1,218 @@
+\section{Reactivo 3}
+
+\subsection*{Planteamiento general}
+
+En este reactivo se modela el problema de recalibraci\'on de un sensor que se encuentra desalineado. La idea es recuperar la orientaci\'on correcta del dispositivo a partir de una nube de puntos tridimensional obtenida de una cartulina con tres discos s\'olidos. La diferencia de intensidad entre los discos y el fondo permite separar primero los puntos de inter\'es y, despu\'es, localizar los centros geom\'etricos de cada disco para finalmente ajustar las rotaciones del sensor.
+
+El procedimiento completo se puede dividir en tres etapas:
+\begin{enumerate}
+	\item segmentaci\'on por umbral de intensidad,
+	\item clusterizaci\'on con $k$-means para obtener centroides,
+	\item calibraci\'on geom\'etrica mediante rotaciones en 3D.
+\end{enumerate}
+
+\subsection*{1. Segmentaci\'on por umbralizaci\'on}
+
+Sea el archivo CSV una nube de puntos dada por
+\[
+p_j = (x_j,y_j,z_j,I_j), \qquad j=1,2,\dots,N,
+\]
+donde $(x_j,y_j,z_j)$ son las coordenadas espaciales del punto y $I_j$ es su intensidad. En la pr\'actica, el fondo y los discos presentan valores de intensidad diferentes; por eso, el primer paso consiste en elegir un umbral emp\'irico $\tau$ que separe ambas regiones.
+
+Como en los datos del problema los discos tienen intensidades mayores que el fondo, la regla de selecci\'on es
+\[
+\tilde p_j =
+\begin{cases}
+p_j, & \text{si } I_j \geq \tau, \\
+\text{descartado}, & \text{si } I_j < \tau.
+\end{cases}
+\]
+El valor $\tau$ no se obtiene por una f\'ormula exacta, sino por inspecci\'on de la distribuci\'on de intensidades. En el caso de este problema, un valor intermedio como
+\[
+\tau \approx 500
+\]
+es razonable, porque separa el fondo de los puntos asociados a los discos.
+
+Si se quisiera escribir esta etapa como una regla de decisi\'on, el conjunto filtrado queda definido por
+\[
+\mathcal{S}(\tau) = \{\,p_j \in \mathbb{R}^3 : I_j \geq \tau \,\}.
+\]
+Todo punto fuera de $\mathcal{S}(\tau)$ se elimina porque se considera ruido o fondo.
+
+\subsection*{2. Clusterizaci\'on con $k$-means}
+
+Una vez filtrados los puntos, ya s\'olo quedan los que pertenecen a los tres discos. Ahora queremos agruparlos y calcular el centro geom\'etrico de cada grupo. Como el enunciado indica que hay tres discos s\'olidos, se fija
+\[
+k=3.
+\]
+
+Denotemos por
+\[
+\tilde x_1,\tilde x_2,\dots,\tilde x_m \in \mathbb{R}^3
+\]
+los puntos que sobreviven a la segmentaci\'on. El problema de $k$-means busca tres centroides
+\[
+\mu_1,\mu_2,\mu_3 \in \mathbb{R}^3
+\]
+que minimicen la suma de distancias cuadr\'aticas de cada punto a su centroide m\'as cercano. Si definimos una variable de asignaci\'on
+\[
+z_j \in \{1,2,3\},
+\]
+entonces el problema se escribe como
+\[
+\min_{\mu_1,\mu_2,\mu_3,\,z_1,\dots,z_m}
+\sum_{j=1}^{m} \left\|\tilde x_j - \mu_{z_j}\right\|_2^2.
+\]
+
+Equivalente-mente, si llamamos $C_i$ al conjunto de puntos asignados al cluster $i$, la funci\'on objetivo tambi\'en puede escribirse como
+\[
+J_{k\text{-means}}(C_1,C_2,C_3)
+= \sum_{i=1}^{3} \sum_{\tilde x_j \in C_i} \left\|\tilde x_j - \mu_i\right\|_2^2.
+\]
+
+La interpretaci\'on es directa:
+\begin{itemize}
+	\item cada cluster representa uno de los tres discos de la cartulina;
+	\item cada centroide $\mu_i$ aproxima el centro geom\'etrico del disco correspondiente;
+	\item la suma de cuadrados penaliza que un punto quede lejos de su centroide.
+\end{itemize}
+
+El algoritmo de $k$-means se ejecuta de forma iterativa con dos pasos:
+\begin{enumerate}
+	\item \textbf{Paso de asignaci\'on:} para cada punto $\tilde x_j$, se elige el centroide m\'as cercano,
+	\[
+	z_j = \arg\min_{i\in\{1,2,3\}} \left\|\tilde x_j - \mu_i\right\|_2^2.
+	\]
+	\item \textbf{Paso de actualizaci\'on:} con las asignaciones fijas, cada centroide se recalcula como el promedio de los puntos de su cluster,
+	\[
+	\mu_i = \frac{1}{|C_i|}\sum_{\tilde x_j\in C_i} \tilde x_j, \qquad i=1,2,3.
+	\]
+\end{enumerate}
+
+Estos dos pasos se repiten hasta que los centroides dejen de cambiar de forma significativa o hasta que la funci\'on objetivo deje de disminuir. Al terminar, los tres centroides obtenidos representan las coordenadas observadas de los discos en el sistema de referencia del sensor.
+
+\subsection*{3. Modelo geom\'etrico de la calibraci\'on}
+
+Despu\'es de obtener los centroides observados, el siguiente paso consiste en corregir la desalineaci\'on del sensor. En esta etapa se comparan los centroides medidos con una configuraci\'on de referencia o \emph{mask} ideal, donde los tres discos est\'an en sus posiciones correctas.
+
+Sea
+\[
+c_1,c_2,c_3 \in \mathbb{R}^3
+\]
+el conjunto de centroides observados en el sistema del sensor, y sea
+\[
+r_1,r_2,r_3 \in \mathbb{R}^3
+\]
+el conjunto de centroides de referencia de la cartulina ideal.
+
+El sensor puede estar desalineado por rotaciones alrededor de los tres ejes. Usamos los \'angulos de Euler:
+\[
+\phi = \text{roll}, \qquad \theta = \text{pitch}, \qquad \psi = \text{yaw}.
+\]
+Si el enunciado s\'olo pide dos \'angulos, normalmente se puede fijar uno de ellos en cero; sin embargo, el modelo m\'as general usa los tres.
+
+Las matrices de rotaci\'on elementales son
+\[
+R_x(\phi)=
+\begin{bmatrix}
+1 & 0 & 0 \\
+0 & \cos\phi & -\sin\phi \\
+0 & \sin\phi & \cos\phi
+\end{bmatrix},
+\]
+\[
+R_y(\theta)=
+\begin{bmatrix}
+\cos\theta & 0 & \sin\theta \\
+0 & 1 & 0 \\
+-\sin\theta & 0 & \cos\theta
+\end{bmatrix},
+\]
+\[
+R_z(\psi)=
+\begin{bmatrix}
+\cos\psi & -\sin\psi & 0 \\
+\sin\psi & \cos\psi & 0 \\
+0 & 0 & 1
+\end{bmatrix}.
+\]
+
+La matriz de rotaci\'on total se obtiene multiplicando estas matrices en un orden fijo. Una convenci\'on muy usada es
+\[
+R(\phi,\theta,\psi)=R_z(\psi)R_y(\theta)R_x(\phi).
+\]
+Con esta matriz, un centroide observado $c_i$ se transforma a
+\[
+\widehat c_i = R(\phi,\theta,\psi)c_i.
+\]
+
+\subsection*{4. Funci\'on objetivo de calibraci\'on}
+
+La idea de la calibraci\'on es encontrar los \'angulos que alineen los centroides observados con los centroides de referencia. Por eso se define una funci\'on de error como suma de distancias cuadr\'aticas:
+\[
+J(\phi,\theta,\psi)
+= \sum_{i=1}^{3} \left\|R(\phi,\theta,\psi)c_i - r_i\right\|_2^2.
+\]
+
+Si el orden de correspondencia entre centroides observados y centroides ideales no es conocido, entonces primero se debe probar la mejor asignaci\'on posible. En ese caso, se incluye una permutaci\'on $\pi$ de $\{1,2,3\}$ y el problema queda como
+\[
+J(\phi,\theta,\psi)
+= \min_{\pi \in S_3}
+\sum_{i=1}^{3} \left\|R(\phi,\theta,\psi)c_i - r_{\pi(i)}\right\|_2^2,
+\]
+donde $S_3$ es el conjunto de las seis permutaciones posibles.
+
+Esta expresi\'on dice exactamente lo que queremos minimizar:
+\begin{itemize}
+	\item rotamos los centroides observados con los \'angulos del sensor;
+	\item medimos la distancia a la referencia ideal;
+	\item sumamos las tres discrepancias;
+	\item buscamos los \'angulos que hacen ese error lo m\'as peque\~no posible.
+\end{itemize}
+
+\subsection*{5. Descripci\'on paso a paso del ajuste}
+
+El procedimiento de calibraci\'on se puede escribir de la siguiente forma:
+\begin{enumerate}
+	\item Se obtienen los datos $(x_j,y_j,z_j,I_j)$ del CSV.
+	\item Se elige un umbral emp\'irico $\tau$ y se conservan s\'olo los puntos con $I_j\geq\tau$.
+	\item Sobre los puntos filtrados se ejecuta $k$-means con $k=3$.
+	\item El algoritmo produce los centroides observados $c_1,c_2,c_3$.
+	\item Se define la referencia ideal $r_1,r_2,r_3$ de los tres discos.
+	\item Se construye la matriz de rotaci\'on $R(\phi,\theta,\psi)$.
+	\item Se minimiza la funci\'on
+	\[
+	J(\phi,\theta,\psi)=\sum_{i=1}^{3}\|R(\phi,\theta,\psi)c_i-r_i\|_2^2.
+	\]
+\end{enumerate}
+
+\subsection*{6. M\'etodo de minimizaci\'on propuesto}
+
+La funci\'on $J(\phi,\theta,\psi)$ es continua y suave, pero no es convexa, porque contiene funciones trigonom\'etricas de los \'angulos. Por esta raz\'on pueden aparecer m\'ultiples m\'inimos locales.
+
+Para resolver esta optimizaci\'on se puede usar un m\'etodo cuasi-Newton, por ejemplo BFGS. La raz\'on es que:
+\begin{itemize}
+	\item no es necesario calcular la Hessiana exacta;
+	\item el algoritmo aprovecha informaci\'on del gradiente;
+	\item para pocas variables, como en este caso, suele converger de forma eficiente.
+\end{itemize}
+
+Si se desea una versi\'on m\'as simple, tambi\'en puede emplearse un m\'etodo de optimizaci\'on sin derivadas, como Nelder-Mead, pero BFGS suele ser m\'as apropiado cuando se busca mayor precisi\'on.
+
+\subsection*{7. Interpretaci\'on del resultado}
+
+Cuando el algoritmo encuentra los \'angulos \(\phi,\theta,\psi\) que minimizan $J$, la nube de puntos queda rotada de manera que los centroides observados coinciden lo mejor posible con la cartulina de referencia. En t\'erminos f\'isicos, eso significa que el sensor qued\'o recalibrado: la desalineaci\'on inicial se corrige y los discos se observan en la posici\'on correcta.
+
+Si el montaje solo presenta desalineaci\'on en dos ejes, el modelo puede simplificarse fijando uno de los \'angulos. Por ejemplo, si no hay cambio apreciable en yaw, se puede tomar
+\[
+\psi=0,
+\]
+y optimizar solamente $\phi$ y $\theta$.
+
+\subsection*{8. Conclusi\'on}
+
+El reactivo se resuelve como una cadena de tres problemas de optimizaci\'on bien definidos. Primero, la segmentaci\'on por umbral separa los puntos relevantes del fondo. Despu\'es, el problema de $k$-means con $k=3$ calcula los centroides de los tres discos. Finalmente, la calibraci\'on se formula como una minimizaci\'on de la funci\'on de error
+\[
+J(\phi,\theta,\psi)=\sum_{i=1}^{3}\|R(\phi,\theta,\psi)c_i-r_i\|_2^2,
+\]
+o bien con la permutaci\'on correspondiente si no se conoce el orden de los discos. De esta manera se obtienen los \'angulos de rotaci\'on necesarios para corregir la orientaci\'on del sensor y recuperar la observaci\'on correcta de los objetos.
