@@ -1,69 +1,122 @@
 \section{Reactivo 1}
 
-Basado en los fundamentos de optimización sin restricciones, una vez que se tiene una dirección de descenso $p_k$, el algoritmo debe decidir cuánto avanzar en esa dirección. Ese valor, denotado por $\alpha_k$, se conoce como tamaño de paso y su selección influye de manera directa en la rapidez y robustez de la convergencia.
+% Basado en los fundamentos de optimización sin restricciones, una vez que se tiene una dirección de descenso $p_k$, el algoritmo debe decidir cuánto avanzar en esa dirección. Ese valor, denotado por $\alpha_k$, se conoce como tamaño de paso y su selección influye de manera directa en la rapidez y robustez de la convergencia.
 
 \subsection*{1. Criterios para aceptar un tamaño de paso}
+En clase se revisaron varios criterios para decidir la longitud de paso ($\alpha_k$), los cuales son: 
+Las definiciones y figuras de esta parte están tomadas del Cap.~3 de \cite{bib14}; aquí las explico con palabras más simples.
 
 \begin{enumerate}
-    \item \textbf{Condición de descenso suficiente o condición de Armijo.} 
-    Esta condición exige que la disminución de la función objetivo sea al menos proporcional al tamaño del paso y a la pendiente inicial en la dirección de búsqueda. Formalmente,
-    \[
-    f(x_k + \alpha_k p_k) \leq f(x_k) + c_1 \alpha_k \nabla f(x_k)^T p_k,
-    \qquad 0 < c_1 < 1.
-    \]
-    Su papel es evitar pasos que no produzcan una mejora real en la función objetivo. En otras palabras, obliga a que cada iteración sea útil y no únicamente un movimiento arbitrario sobre la recta de búsqueda.
+    \item \textbf{Condición de Armijo}. 
+    Esta condición pide que el paso produzca una disminución suficiente de la función objetivo. En palabras simples, si avanzamos en la dirección $p_k$, la función debe bajar al menos una cantidad proporcional al tamaño del paso y a la pendiente inicial \cite[Cap.~3]{bib14}:
+
+    \begin{equation}
+        \label{cond_armijo}
+        f(x_k + \alpha_k p_k) \leq f(x_k) + c_1 \alpha_k \nabla f(x_k)^T p_k,
+        \qquad 0 < c_1 < 1
+    \end{equation}
+
+    Nota: En la practica $c_1$ suele ser pequeño, usualmente $10^{-4}$
+    
+    \textbf{Cómo afecta la búsqueda:} Su papel es evitar pasos que no produzcan una mejora real en la función objetivo. Dicho de manera simple, obliga a que cada iteración sí reduzca el valor de la función objetivo y no sea solo un movimiento que aumente el valor o una disminución poco significativa.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.62\linewidth]{sections/img/armijo.png}
+        \caption{Fuente: \cite[Cap.~3]{bib14}.}
+        \label{fig:armijo}
+    \end{figure}
+
+    \newpage
 
     \item \textbf{Condición de curvatura.}
-    Además de descender, el método debe avanzar lo suficiente para no detenerse demasiado pronto. Por eso se pide que la derivada direccional en el nuevo punto sea menos negativa que una fracción de la derivada direccional inicial:
-    \[
-    \nabla f(x_k + \alpha_k p_k)^T p_k \geq c_2 \, \nabla f(x_k)^T p_k,
-    \qquad c_1 < c_2 < 1.
-    \]
-    Esta condición impide aceptar pasos excesivamente pequeños. Geométricamente, obliga al algoritmo a continuar hasta encontrar una zona donde la pendiente en la dirección $p_k$ se haya reducido de forma significativa.
+    Esta condición evita que el paso sea demasiado corto. En palabras simples, después de avanzar, la pendiente en la nueva posición debe haberse suavizado lo suficiente:
+    \begin{equation}
+        \label{cond_curvatura}
+        \nabla f(x_k + \alpha_k p_k)^T p_k \geq c_2 \, \nabla f(x_k)^T p_k,
+        \qquad c_1 < c_2 < 1.
+    \end{equation}
+    Esta versión de la condición de curvatura se describe en la literatura estándar de métodos de descenso \cite[Cap.~3]{bib14}.
+    \textbf{Cómo afecta la búsqueda:} La idea es no aceptar pasos demasiado pequeños. En términos geométricos, el algoritmo sigue avanzando hasta encontrar una zona donde la pendiente en la dirección $p_k$ ya haya bajado de manera clara.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.72\linewidth]{sections/img/curvature.png}
+        \caption{Fuente: \cite[Cap.~3]{bib14}.}
+        \label{fig:curvature}
+    \end{figure}
+
+    \newpage
 
     \item \textbf{Condiciones de Wolfe.}
-    Las condiciones de Wolfe combinan Armijo y curvatura, por lo que el paso aceptado debe producir una disminución suficiente de la función y, al mismo tiempo, no ser demasiado corto. En conjunto,
-    \[
-    f(x_k + \alpha_k p_k) \leq f(x_k) + c_1 \alpha_k \nabla f(x_k)^T p_k,
-    \]
-    \[
-    \nabla f(x_k + \alpha_k p_k)^T p_k \geq c_2 \, \nabla f(x_k)^T p_k.
-    \]
-    Estas condiciones son especialmente importantes en métodos cuasi-Newton, como BFGS, porque ayudan a preservar propiedades favorables de la aproximación Hessiana y mejoran la estabilidad numérica del algoritmo.
+    Las condiciones de Wolfe juntan Armijo y curvatura. En palabras simples, el paso debe bajar lo suficiente la función y, al mismo tiempo, no quedarse demasiado corto. En conjunto,
+    \begin{equation}
+        \label{cond_wolfe_1}
+        f(x_k + \alpha_k p_k) \leq f(x_k) + c_1 \alpha_k \nabla f(x_k)^T p_k.
+    \end{equation}
+    \begin{equation}
+        \label{cond_wolfe_2}
+        \nabla f(x_k + \alpha_k p_k)^T p_k \geq c_2 \, \nabla f(x_k)^T p_k.
+    \end{equation}
+    Estas condiciones son especialmente útiles en métodos cuasi-Newton, como BFGS, porque ayudan a conservar propiedades buenas de la aproximación Hessiana y le dan más estabilidad al algoritmo \cite[Cap.~3]{bib14}.
+    \textbf{Cómo afecta la búsqueda:} En conjunto, obligan a que el paso reduzca suficiente la función y, al mismo tiempo, no se quede demasiado corto, lo cual hace más estable la elección de $\alpha_k$.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.72\linewidth]{sections/img/wolfe.png}
+        \caption{Fuente: \cite[Cap.~3]{bib14}.}
+        \label{fig:wolfe}
+    \end{figure}
 
     \item \textbf{Condiciones fuertes de Wolfe.}
-    En la versión fuerte de Wolfe, la condición de curvatura se expresa con valor absoluto:
-    \[
-    \left|\nabla f(x_k + \alpha_k p_k)^T p_k\right| \leq c_2 \left|\nabla f(x_k)^T p_k\right|.
-    \]
-    Esto hace que el nuevo punto quede más cerca de un mínimo unidimensional sobre la recta de búsqueda, ya que la derivada direccional final debe ser casi nula. Por ello, esta versión suele ser preferida cuando se requiere mayor rigor en la selección del paso.
+    En la versión fuerte de Wolfe, la condición de curvatura se escribe con valor absoluto:
+    \begin{equation}
+        \label{cond_wolfe_fuertes}
+        \left|\nabla f(x_k + \alpha_k p_k)^T p_k\right| \leq c_2 \left|\nabla f(x_k)^T p_k\right|.
+    \end{equation}
+    La versión fuerte aparece como un ajuste de Wolfe para tener un control más estricto sobre la derivada direccional \cite[Cap.~3]{bib14}.
+    \textbf{Cómo afecta la búsqueda:} Eso hace que el nuevo punto quede más cerca de un mínimo unidimensional sobre la recta de búsqueda, porque la derivada direccional final debe ser casi nula. Por eso suele preferirse cuando se quiere una elección de paso más precisa.
+
+    \newpage
 
     \item \textbf{Condiciones de Goldstein.}
-    Estas condiciones encierran el valor de la función entre dos cotas lineales:
-    \[
-    f(x_k) + (1-c)\alpha_k \nabla f(x_k)^T p_k \leq f(x_k + \alpha_k p_k)
-    \leq f(x_k) + c\alpha_k \nabla f(x_k)^T p_k,
-    \qquad 0 < c < \tfrac{1}{2}.
-    \]
-    Su objetivo es controlar simultáneamente que el paso no sea demasiado grande ni demasiado pequeño. En ese sentido, Goldstein también busca un compromiso entre avance suficiente y estabilidad de la búsqueda.
+    Estas condiciones ponen el valor de la función entre dos cotas lineales. Dicho de manera simple, el paso debe dejar a la función dentro de una franja aceptable: ni demasiado arriba ni demasiado abajo:
+    \begin{equation}
+        \label{cond_goldstein}
+        f(x_k) + (1-c)\alpha_k \nabla f(x_k)^T p_k \leq f(x_k + \alpha_k p_k)
+        \leq f(x_k) + c\alpha_k \nabla f(x_k)^T p_k,
+        \qquad 0 < c < \tfrac{1}{2}.
+    \end{equation}
+    Esta forma de acotar el valor de la función aparece dentro de las condiciones de aceptación de paso estudiadas en \cite[Cap.~3]{bib14}.
+    \textbf{Cómo afecta la búsqueda:} Su objetivo es controlar al mismo tiempo que el paso no sea demasiado grande ni demasiado pequeño. En ese sentido, Goldstein busca un balance entre avance suficiente y estabilidad de la búsqueda.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.72\linewidth]{sections/img/golden.png}
+        \caption{Fuente: \cite[Cap.~3]{bib14}.}
+        \label{fig:goldstein}
+    \end{figure}
 \end{enumerate}
 
 \subsection*{2. Propuesta y justificación del método de tamaño de paso}
 
-Dado que se solicita un procedimiento distinto del \emph{backtracking}, propongo utilizar una \textbf{búsqueda lineal con interpolación cúbica combinada con condiciones fuertes de Wolfe}. Este enfoque es más sofisticado que la simple reducción geométrica del paso, porque aprovecha información adicional de la función y de su derivada direccional.
+\textbf{Método propuesto distinto al backtracking:} \textbf{Búsqueda de línea con interpolación que satisface las condiciones fuertes de Wolfe}. El criterio que se usa aquí es el de \emph{Wolfe fuerte}, que pertenece al Cap.~3 de \cite{bib14}. La idea no es bajar el paso con un factor fijo como en el backtracking, sino ir proponiendo valores de $\alpha_k$ más inteligentes a partir de la forma que toma la función sobre la dirección de búsqueda.
 
-La idea central es la siguiente: en lugar de ir reduciendo $\alpha_k$ de manera mecánica hasta satisfacer Armijo, se construye una aproximación cúbica de la función restringida a la recta de búsqueda. Si se conocen los valores de la función y de su derivada direccional en dos puntos distintos, es posible ajustar un polinomio cúbico y usar su minimizador como candidato para el siguiente tamaño de paso.
+\textbf{Algoritmo:} En cada iteración se toma un valor inicial, normalmente $\alpha_0 = 1$ o el paso aceptado en la iteración anterior. Con ese valor se evalúa la función restringida a la recta
+\begin{equation}
+    \phi(\alpha) = f(x_k + \alpha d_k),
+\end{equation}
+y también su derivada $\phi'(\alpha)$. Si el valor propuesto no satisface las condiciones fuertes de Wolfe, entonces se construye un modelo de interpolación cuadrático o cúbico usando la información ya disponible. Con ese modelo se estima un nuevo $\alpha$ que minimiza localmente el interpolante y se ajusta el intervalo de búsqueda, igual que en estrategias clásicas como Moré--Thuente. El proceso se repite hasta que el paso cumple las condiciones fuertes de Wolfe \cite[Cap.~3]{bib14}.
 
-Este método tiene varias ventajas:
-
+\textbf{Justificación de su implementación:}
 \begin{enumerate}
-    \item \textbf{Usa más información del problema.} No sólo evalúa $f(x)$, sino también la derivada direccional $\nabla f(x)^T p_k$, lo cual permite construir una aproximación mucho más fiel de la forma de la función sobre la dirección de descenso.
+    \item \textbf{Usa uno de los criterios pedidos.} Aquí se usa \textbf{Wolfe fuerte}, que es uno de los cinco criterios revisados en el libro y en clase.
 
-    \item \textbf{Propone pasos más precisos.} El mínimo del polinomio cúbico suele estar mucho más cerca del tamaño de paso óptimo que un valor obtenido por simple reducción sucesiva. Esto acelera la búsqueda y reduce el número de iteraciones necesarias.
+    \item \textbf{Aprovecha mejor la información disponible.} El backtracking solo reduce $\alpha$ de manera mecánica, mientras que la interpolación cuadrática o cúbica usa los valores de $\phi$ y $\phi'$ para proponer un paso más cercano a una buena zona de descenso.
 
-    \item \textbf{Mantiene garantías teóricas.} Al exigir condiciones fuertes de Wolfe, se conserva una base matemática sólida para la convergencia global en funciones suaves, lo cual es fundamental en métodos de optimización modernos.
+    \item \textbf{Evita pasos demasiado pequeños o demasiado grandes.} Como las condiciones fuertes de Wolfe controlan tanto el decrecimiento suficiente como la pendiente final, el método no se queda estancado con pasos muy cortos ni acepta pasos que todavía no sean razonables para continuar.
 
-    \item \textbf{Evita el comportamiento conservador del backtracking.} El backtracking clásico, aunque robusto, puede aceptar pasos demasiado pequeños si el paso inicial no es adecuado. La interpolación cúbica reduce ese problema al intentar aproximar mejor el valle de la función en la dirección de búsqueda.
+    \item \textbf{Es un enfoque estándar y robusto.} Este tipo de búsqueda lineal se usa en métodos modernos de gradiente conjugado y cuasi-Newton, porque suele dar buena estabilidad y pocas evaluaciones de función y gradiente \cite[Cap.~3]{bib14}.
 \end{enumerate}
 
-En conclusión, las condiciones de Armijo, curvatura, Wolfe, Wolfe fuertes y Goldstein definen distintos niveles de exigencia para aceptar un paso. Entre ellas, la combinación de interpolación cúbica con condiciones fuertes de Wolfe ofrece una alternativa eficiente, estable y teóricamente bien fundada para decidir el tamaño de paso en métodos de optimización sin restricciones.
+En resumen, esta propuesta cumple con la consigna porque usa un criterio de aceptación del capítulo 3, no depende del backtracking puro y se justifica por eficiencia, estabilidad y mejor uso de la información del problema \cite[Cap.~3]{bib14}.

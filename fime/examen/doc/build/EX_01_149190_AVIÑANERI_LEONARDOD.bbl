@@ -1,6 +1,6 @@
 %% BioMed_Central_Bib_Style_v1.01
 
-\begin{thebibliography}{0}
+\begin{thebibliography}{1}
 % BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
 \ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
 \ifx \binits  \undefined \def \binits#1{#1}\fi
@@ -42,5 +42,19 @@
 \ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
 \ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
 \csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Nocedal and Wright}{2006}]{bib14}
+\begin{bbook}
+\bauthor{\bsnm{Nocedal}, \binits{J.}},
+\bauthor{\bsnm{Wright}, \binits{S.J.}}:
+\bbtitle{Numerical Optimization},
+\bedition{2nd} edn.
+\bpublisher{Springer},
+\blocation{New York}
+(\byear{2006}).
+\bcomment{Cap\'itulo 3: Line search methods.}
+\end{bbook}
+\endbibitem
 
 \end{thebibliography}
