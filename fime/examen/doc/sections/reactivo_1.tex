@@ -7,7 +7,7 @@ En clase se revisaron varios criterios para decidir la longitud de paso ($\alpha
 
 \begin{enumerate}
     \item \textbf{Condición de Armijo (Sufficient decrease condition)}. 
-    Esta condición pide que el paso produzca una disminución suficiente de la función objetivo. En palabras simples, si avanzamos en la dirección $p_k$, la función debe bajar al menos una cantidad proporcional al tamaño del paso y a la pendiente inicial :
+    Esta condición pide que el paso realmente baje la función objetivo en una cantidad apreciable. En palabras simples, si avanzamos en la dirección $p_k$, la función debe bajar al menos una cantidad proporcional al tamaño del paso y a la pendiente inicial :
 
     \begin{equation}
         \label{cond_armijo}
@@ -15,14 +15,14 @@ En clase se revisaron varios criterios para decidir la longitud de paso ($\alpha
         \qquad 0 < c_1 < 1
     \end{equation}
 
-    Nota: En la practica $c_1$ suele ser pequeño, usualmente $10^{-4}$ \cite[Cap.~3]{bib14}
+    Nota: En la practica $c_1$ suele ser pequeño, usualmente $10^{-4}$ \cite{bib14}
     
     \textbf{Cómo afecta la búsqueda:} Su papel es evitar pasos que no produzcan una mejora real en la función objetivo. Dicho de manera simple, obliga a que cada iteración sí reduzca el valor de la función objetivo y no sea solo un movimiento que aumente el valor o una disminución poco significativa.
 
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.62\linewidth]{sections/img/armijo.png}
-        \caption{Fuente: \cite[Cap.~3]{bib14}.}
+        \caption{Representa la condici\'on de Armijo. \cite{bib14}.}
         \label{fig:armijo}
     \end{figure}
 
@@ -41,12 +41,12 @@ En clase se revisaron varios criterios para decidir la longitud de paso ($\alpha
 % 0.9 when the search direction pk is chosen by a Newton or quasi-Newton method, and 0.1
 % when pk is obtained from a nonlinear conjugate gradient method.
     Normalmente, se toma $c_2 = 0.9$ cuando la dirección de descenso ($p_k$) se elige por los metodos de Newton o Quasi-Newton, y 0.1 cuando $p_k$ se obtiene mediante un método de gradiente conjugado no lineal.
-    \textbf{Cómo afecta la búsqueda:} La idea es no aceptar pasos demasiado pequeños. \cite[Cap.~3]{bib14} En términos geométricos, el algoritmo sigue avanzando hasta encontrar una zona donde la pendiente en la dirección $p_k$ ya haya bajado de manera clara  
+    \textbf{Cómo afecta la búsqueda:} La idea es no aceptar pasos demasiado pequeños. \cite{bib14} En términos geométricos, el algoritmo sigue avanzando hasta encontrar una zona donde la pendiente en la dirección $p_k$ ya haya bajado de manera clara  
 
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.72\linewidth]{sections/img/curvature.png}
-        \caption{Fuente: \cite[Cap.~3]{bib14}.}
+        \caption{La imagen muestra la idea de no tomar pasos demasiado cortos, sino avanzar hasta que la pendiente ya haya disminuido de forma clara. Fuente: \cite{bib14}.}
         \label{fig:curvature}
     \end{figure}
 
@@ -65,13 +65,13 @@ En clase se revisaron varios criterios para decidir la longitud de paso ($\alpha
     $$
         \qquad c_1 < c_2 < 1.
     $$
-    Estas condiciones son especialmente útiles en métodos cuasi-Newton, como BFGS, porque ayudan a conservar propiedades buenas de la aproximación Hessiana y le dan más estabilidad al algoritmo \cite[Cap.~3]{bib14}.
+    Estas condiciones son especialmente útiles en métodos cuasi-Newton, como BFGS, porque ayudan a conservar propiedades buenas de la aproximación Hessiana y le dan más estabilidad al algoritmo \cite{bib14}.
     \textbf{Cómo afecta la búsqueda:} En conjunto, obligan a que el paso reduzca suficiente la función y, al mismo tiempo, no se quede demasiado corto, lo cual hace más estable la elección de $\alpha_k$.
 
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.72\linewidth]{sections/img/wolfe.png}
-        \caption{Fuente: \cite[Cap.~3]{bib14}.}
+        \caption{Representa las condiciones de Wolfe. \cite{bib14}.}
         \label{fig:wolfe}
     \end{figure}
 
@@ -87,7 +87,7 @@ En clase se revisaron varios criterios para decidir la longitud de paso ($\alpha
     \newpage
 
     \item \textbf{Condiciones de Goldstein.}
-    Estas condiciones ponen el valor de la función entre dos cotas lineales. Dicho de manera simple, el paso debe dejar a la función dentro de una franja aceptable: ni demasiado arriba ni demasiado abajo:
+    Estas condiciones dejan el valor de la función atrapado entre dos cotas lineales. Dicho de manera simple, el paso debe dejar a la función dentro de una franja aceptable: ni demasiado arriba ni demasiado abajo:
     \begin{equation}
         \label{cond_goldstein}
         f(x_k) + (1-c)\alpha_k \nabla f(x_k)^T p_k \leq f(x_k + \alpha_k p_k)
@@ -97,13 +97,13 @@ En clase se revisaron varios criterios para decidir la longitud de paso ($\alpha
     $$
             \qquad 0 < c < \tfrac{1}{2}.
     $$
-    % Esta forma de acotar el valor de la función aparece dentro de las condiciones de aceptación de paso estudiadas en \cite[Cap.~3]{bib14}.
+    % Esta forma de acotar el valor de la función aparece dentro de las condiciones de aceptación de paso estudiadas en \cite{bib14}.
     \textbf{Cómo afecta la búsqueda:} Su objetivo es controlar al mismo tiempo que el paso no sea demasiado grande ni demasiado pequeño. En ese sentido, Goldstein busca un balance entre avance suficiente y estabilidad de la búsqueda.
 
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.72\linewidth]{sections/img/golden.png}
-        \caption{Fuente: \cite[Cap.~3]{bib14}.}
+        \caption{Representa las condiciones de Goldstein. \cite{bib14}.}
         \label{fig:goldstein}
     \end{figure}
 \end{enumerate}
@@ -129,4 +129,4 @@ y también su derivada $\phi'(\alpha)$. Si el paso no cumple las condiciones fue
     \item \textit{Es un enfoque estándar y robusto.} Esta búsqueda lineal se usa en métodos de gradiente conjugado y cuasi-Newton porque suele dar buena estabilidad y pocas evaluaciones de función y gradiente
 \end{enumerate}
 
-% En resumen, la propuesta cumple con la consigna porque usa un criterio de aceptación del Cap.~3, no depende del backtracking puro y se justifica por eficiencia, estabilidad y mejor uso de la información del problema \cite[Cap.~3]{bib14}.
+% En resumen, la propuesta cumple con la consigna porque usa un criterio de aceptación del Cap.~3, no depende del backtracking puro y se justifica por eficiencia, estabilidad y mejor uso de la información del problema \cite{bib14}.

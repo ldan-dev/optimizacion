@@ -55,7 +55,7 @@ Esta expresi\'on muestra que, para un paso peque\~no fijo, la mayor disminuci\'o
 
 \subsection*{2. Interpretaci\'on geom\'etrica del resultado de primer orden}
 
-El vector gradiente $\nabla f(x_k)$ es ortogonal a las curvas o superficies de nivel de la funci\'on. Adem\'as, apunta hacia la direcci\'on de crecimiento m\'as r\'apido. En consecuencia, si queremos descender lo m\'as r\'apido posible, debemos movernos en la direcci\'on opuesta:
+El vector gradiente $\nabla f(x_k)$ es ortogonal a las curvas o superficies de nivel de la funci\'on. Adem\'as, se\~nala hacia d\'onde crece la funci\'on con mayor rapidez. En consecuencia, si queremos descender lo m\'as r\'apido posible, debemos movernos en la direcci\'on opuesta:
 \[
 d^* = -\nabla f(x_k).
 \]
@@ -112,9 +112,9 @@ p^* = -\left(\nabla^2 f(x_k)\right)^{-1}\nabla f(x_k)
 
 Este vector se conoce como la direcci\'on de Newton. Si la Hessiana $H_k$ es definida positiva, entonces el modelo cuadr\'atico es convexo en $p$ y el punto $p^*$ es el minimizador global del modelo local
 
-\subsection*{5. Interpretaci\'on del resultado de segundo orden}
+\subsection*{5. Qu\'e significa el resultado de segundo orden}
 
-La diferencia entre el modelo de primer y segundo orden es que el primero s\'olo considera la pendiente local, mientras que el segundo tambi\'en incorpora la curvatura de la funci\'on mediante la Hessiana. Por eso, el descenso de Newton no s\'olo toma en cuenta hacia d\'onde baja la funci\'on, sino tambi\'en c\'omo cambia esa pendiente en el entorno del punto actual
+La diferencia entre ambos modelos es que el primero s\'olo usa la pendiente local, mientras que el segundo tambi\'en toma en cuenta la curvatura mediante la Hessiana. Por eso, el descenso de Newton no s\'olo toma en cuenta hacia d\'onde baja la funci\'on, sino tambi\'en c\'omo cambia esa pendiente en el entorno del punto actual
 
 En particular:
 \begin{itemize}
@@ -124,7 +124,7 @@ En particular:
 
 \subsection*{6. Conclusi\'on}
 
-Con el modelo de primer orden, la direcci\'on que produce el mayor descenso local, bajo la restricci\'on $\|d\|=1$, es
+Con el modelo de primer orden, y bajo la restricci\'on $\|d\|=1$, la direcci\'on que produce el mayor descenso local es
 \[
 d^* = -\frac{\nabla f(x_k)}{\|\nabla f(x_k)\|}.
 \]
