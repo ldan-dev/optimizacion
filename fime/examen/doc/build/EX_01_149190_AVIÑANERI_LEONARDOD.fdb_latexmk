@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex build/EX_01_149190_AVIÑANERI_LEONARDOD"] 0 "build/EX_01_149190_AVIÑANERI_LEONARDOD.aux" "build/EX_01_149190_AVIÑANERI_LEONARDOD.bbl" "build/EX_01_149190_AVIÑANERI_LEONARDOD" 1776960044.36821 -1
+["bibtex build/EX_01_149190_AVIÑANERI_LEONARDOD"] 1777003581.10122 "build/EX_01_149190_AVIÑANERI_LEONARDOD.aux" "build/EX_01_149190_AVIÑANERI_LEONARDOD.bbl" "build/EX_01_149190_AVIÑANERI_LEONARDOD" 1777003581.598 0
   "./sn-bibliography.bib" 1776959481.80434 5195 5aa4e67b0343a7cdb03bfdd383983e5d ""
   "./sn-mathphys-num.bst" 1776866997.28206 64166 9adad5d5c1e00c8b866e91fad1a03aa0 ""
-  "build/EX_01_149190_AVIÑANERI_LEONARDOD.aux" 1776960044.24343 2636 4ebb2cf52864185060e4c04d5e6d38e5 "pdflatex"
+  "build/EX_01_149190_AVIÑANERI_LEONARDOD.aux" 1777003581.46979 2619 04e8644b7030d1d4b6b33dd09e97d3ea "pdflatex"
   (generated)
   "build/EX_01_149190_AVIÑANERI_LEONARDOD.bbl"
   "build/EX_01_149190_AVIÑANERI_LEONARDOD.blg"
   (rewritten before read)
-["pdflatex"] 1776960043.90097 "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/examen/doc/EX_01_149190_AVIÑANERI_LEONARDOD.tex" "build/EX_01_149190_AVIÑANERI_LEONARDOD.pdf" "EX_01_149190_AVIÑANERI_LEONARDOD" 1776960044.3683 0
-  "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/examen/doc/EX_01_149190_AVIÑANERI_LEONARDOD.tex" 1776954656.09715 35271 74a3eda6122136952e3707081dd5e063 ""
+["pdflatex"] 1777003581.16111 "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/examen/doc/EX_01_149190_AVIÑANERI_LEONARDOD.tex" "build/EX_01_149190_AVIÑANERI_LEONARDOD.pdf" "EX_01_149190_AVIÑANERI_LEONARDOD" 1777003581.59808 0
+  "/home/ldan/Documents/0_uni/4to_sem/optimizacion/fime/examen/doc/EX_01_149190_AVIÑANERI_LEONARDOD.tex" 1776960150.00897 37029 fd6461997725ea015bf88ae99a6676af ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -152,16 +152,16 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1775001600 40900 887e0dc8cac988a9e9c574af364cf837 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1775944200.34229 4547210 0b4d8bce3d83ee4f50b88a57a6a0d7ef ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1775944034 7759952 31c9a3204e792f19777d806788ea35d9 ""
-  "EX_01_149190_AVIÑANERI_LEONARDOD.tex" 1776954656.09715 35271 74a3eda6122136952e3707081dd5e063 ""
-  "build/EX_01_149190_AVIÑANERI_LEONARDOD.aux" 1776960044.24343 2636 4ebb2cf52864185060e4c04d5e6d38e5 "pdflatex"
-  "build/EX_01_149190_AVIÑANERI_LEONARDOD.bbl" 1776959953.26698 2527 c905940ef5bc00cfc64142be50c37698 "bibtex build/EX_01_149190_AVIÑANERI_LEONARDOD"
-  "build/EX_01_149190_AVIÑANERI_LEONARDOD.out" 1776960044.24418 285 d42caaa5bde9d1ffc3421cbfe4ce856e "pdflatex"
+  "EX_01_149190_AVIÑANERI_LEONARDOD.tex" 1776960150.00897 37029 fd6461997725ea015bf88ae99a6676af ""
+  "build/EX_01_149190_AVIÑANERI_LEONARDOD.aux" 1777003581.46979 2619 04e8644b7030d1d4b6b33dd09e97d3ea "pdflatex"
+  "build/EX_01_149190_AVIÑANERI_LEONARDOD.bbl" 1777003581.15579 2527 c905940ef5bc00cfc64142be50c37698 "bibtex build/EX_01_149190_AVIÑANERI_LEONARDOD"
+  "build/EX_01_149190_AVIÑANERI_LEONARDOD.out" 1777003581.46979 285 d42caaa5bde9d1ffc3421cbfe4ce856e "pdflatex"
   "sections/img/armijo.png" 1776956523.05165 19190 c7cf2f715ffdd865de858ffc4de2dd69 ""
   "sections/img/curvature.png" 1776956546.81748 26549 03fe955620219892696c7d16c131ea41 ""
   "sections/img/golden.png" 1776956618.14322 25631 1521ac9587ffdfdf89719131a610eb70 ""
   "sections/img/wolfe.png" 1776956592.19232 25631 4392807c38ad9bf12ed0e51552cdbc4e ""
-  "sections/reactivo_1.tex" 1776960043.67589 8304 e6ef5d2ddde9aa71157a6be137a8185b ""
-  "sections/reactivo_2.tex" 1776913851.16784 4999 fa6365b99afb2726c2734494974ea18a ""
+  "sections/reactivo_1.tex" 1777003580.44399 8306 a76b3f72ba3c65f69301daf13cd54aba ""
+  "sections/reactivo_2.tex" 1776965906.59421 5462 e1c8462ac9dc4c696bd988bb2a25f8b8 ""
   "sections/reactivo_3.tex" 1776914251.18199 9705 f82f601d78c0a0ff8a39e1c904f7442b ""
   "sn-jnl.cls" 1776866997.28189 55857 7d4515312123fd1744517a7415d792ff ""
   (generated)

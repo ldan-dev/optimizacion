@@ -140,18 +140,51 @@
 
 % \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
 % 
-% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
-% 
-% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
-% 
-% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+% % \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% % 
+% % \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% % 
+% % \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
 
-% \keywords{keyword1, Keyword2, Keyword3, Keyword4}
+% % \keywords{keyword1, Keyword2, Keyword3, Keyword4}
 
-%%\pacs[JEL Classification]{D8, H51}
+% %%\pacs[JEL Classification]{D8, H51}
 
-%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+% %%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% cuando montas un sensor se desalinea, para revertir esto se hacen algoritmos de recaribracion
+
+% sensan un objeto (target) cartulina con 3 discos solidos, la dif. de la intensidad con los discos y el fondo nos permiten saber las distancias con respecto al sensor.
+
+% tenemos que buscar los angulos para ajustar y ver correctamente los objetos
+
+
+% 2 problemas de opti
+
+%     1 segmentacion: umbralizacion de las intensidades (agarrar un valor base, empirico) y sobre ese valor decimos si tomamos desde el hacia arriba o abajo, y si no esta en esa zona los descartamos
+
+%     2 cluterizacion para encontrar los centroides
+%         k-means: minimizar las distancias de clusters a centroides, proponer el num. de centroides (3) y correr un algoritmo de opti para la funcion . Queremos minimizar la distancia hacia el centroide mas cercano
+
+%         el csv es la nube de putos
+
+%         ya q tenemos el k means y centroides hacemos la calibracion, donde se dice las rotaciones de un punto en especifico se ven afectadas por los angulos, y encontrar por un algoritmo de opti el pitch y Row (angulos)
+
+%         al correr k-means se obtiene el centroide de cada cluster, y con eso se hace la calibracion, donde se dice las rotaciones de un punto en especifico se ven afectadas por los angulos, y encontrar por un algoritmo de opti el pitch y Row (angulos)
+
+%         el modelo es : el q tiene Pitch, row,
+
+
+% SE VA A CALIFICAR ASI:
+% - subir a carpeta compartida
+% - se puede hacer en grupo mientras no sea copia
+% - 50% del codigo debe ser original
+% - si 80% del codigo es IA, se reprueba el trabajo
+% - formato de referencia de google ** header donde dice el autor y eso
+% - sí se puede usar notebook de jupyter
 
 \maketitle
 

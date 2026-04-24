@@ -22,6 +22,7 @@ Si $\alpha$ es peque\~no, el t\'ermino que domina la variaci\'on de la funci\'on
 \nabla f(x_k)^T d
 \]
 sujeto a $\|d\|=1$.
+Al truncar el modelo lineal, estamos ignorando precisamente los t\'erminos de error de orden $O(\alpha^2)$.
 
 Denotemos
 \[
@@ -72,7 +73,11 @@ g_k = \nabla f(x_k),
 \qquad
 H_k = \nabla^2 f(x_k),
 \]
-entonces para un vector de desplazamiento $p$ se tiene
+De forma coherente con la notaci\'on anterior, definimos el vector de desplazamiento como
+\[
+p = \alpha d,
+\]
+donde $\alpha$ es el tama\~no de paso y $d$ es la direcci\'on de avance. As\'i, el problema de estudiar $f(x_k + \alpha d)$ se reescribe en t\'erminos de $p$ y el modelo cuadr\'atico queda
 \[
 f(x_k + p)
 \approx f(x_k) + g_k^T p + \frac{1}{2} p^T H_k p.
@@ -113,7 +118,7 @@ La diferencia entre el modelo de primer y segundo orden es que el primero s\'olo
 
 En particular:
 \begin{itemize}
-	\item si la curvatura es peque\~na o casi constante, la direcci\'on de Newton se aproxima a la direcci\'on de gradiente negativo;
+	\item si la curvatura es uniforme en todas las direcciones, es decir, si la Hessiana se aproxima a un m\'ultiplo escalar de la matriz identidad, $H_k \approx cI$, la direcci\'on de Newton coincide en sentido con la del gradiente negativo;
 	\item si la curvatura es significativa, el m\'etodo corrige la direcci\'on para adaptarse mejor a la geometr\'ia local de la funci\'on.
 \end{itemize}
 
@@ -128,3 +133,5 @@ Con el modelo de segundo orden, la direcci\'on obtenida al minimizar la aproxima
 p^* = -\left(\nabla^2 f(x_k)\right)^{-1}\nabla f(x_k).
 \]
 En consecuencia, el gradiente negativo describe el m\'aximo descenso en una aproximaci\'on lineal, mientras que la direcci\'on de Newton generaliza esta idea incorporando informaci\'on de curvatura para obtener un paso m\'as preciso.
+
+
